@@ -360,7 +360,7 @@ static bool Install() {
         for (int isAdmin = 0; isAdmin < 2; ++isAdmin) {
             wstring key = wstring(L"Software\\Classes\\") + root +
                           (isAdmin ? L"WindowsTerminalHereAdmin" : L"WindowsTerminalHere");
-            ok &= SetValue(key, nullptr, isAdmin ? L"Open Terminal as &Admin here" : L"Open Windows &Terminal Here");
+            ok &= SetValue(key, nullptr, isAdmin ? L"Open Terminal as &Admin Here" : L"Open Windows &Terminal Here");
             if (!icon.empty()) ok &= SetValue(key, L"Icon", icon);
             ok &= SetValue(key + L"\\command", nullptr, isAdmin ? admin : normal, REG_EXPAND_SZ);
         }
