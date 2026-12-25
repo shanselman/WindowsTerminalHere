@@ -49,7 +49,7 @@ static int ShowDialog(HWND owner, const wchar_t *caption, const wchar_t *body,
 
 static void ShowAbout(HWND owner)
 {
-    ShowDialog(owner, L"About This Program", L"Written By: C. Williams\nVersion: 0.1",
+    ShowDialog(owner, L"About This Program", L"Written By: C Williams \nBased on code by Scott Hanselman (shanselman) \nVersion: 0.1",
                L"OK", NULL, FALSE);
 }
 
