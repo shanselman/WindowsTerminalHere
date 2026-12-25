@@ -43,8 +43,21 @@ HKCR,Drive\Shell\WindowsTerminalHere
 HKCR,Drive\Shell\WindowsTerminalHere,,,"%WindowsTerminalHereAccel%"
 HKCR,Drive\Shell\WindowsTerminalHere,Icon,,"%WindowsTerminalHereIcon%"
 HKCR,Drive\Shell\WindowsTerminalHere\command,,0x00020000,""%%LOCALAPPDATA%%\Microsoft\WindowsApps\wt.exe -d " ""%1\"""
+HKCR,Directory\Shell\WindowsTerminalHereAdmin
+HKCR,Directory\Shell\WindowsTerminalHereAdmin,,,"%WindowsTerminalHereAdminAccel%"
+HKCR,Directory\Shell\WindowsTerminalHereAdmin,Icon,,"%WindowsTerminalHereIcon%"
+HKCR,Directory\Shell\WindowsTerminalHereAdmin\command,,0x00020000,"cmd.exe /d /c set ""WTDIR=%%V."" && powershell.exe -NoProfile -WindowStyle Hidden -Command ""Start-Process wt.exe -Verb RunAs -ArgumentList ('-d \""' + $env:WTDIR.Replace(';','\;') + '\""')"""
+HKCR,Directory\Background\Shell\WindowsTerminalHereAdmin
+HKCR,Directory\Background\Shell\WindowsTerminalHereAdmin,,,"%WindowsTerminalHereAdminAccel%"
+HKCR,Directory\Background\Shell\WindowsTerminalHereAdmin,Icon,,"%WindowsTerminalHereIcon%"
+HKCR,Directory\Background\Shell\WindowsTerminalHereAdmin\command,,0x00020000,"cmd.exe /d /c set ""WTDIR=%%V."" && powershell.exe -NoProfile -WindowStyle Hidden -Command ""Start-Process wt.exe -Verb RunAs -ArgumentList ('-d \""' + $env:WTDIR.Replace(';','\;') + '\""')"""
+HKCR,Drive\Shell\WindowsTerminalHereAdmin
+HKCR,Drive\Shell\WindowsTerminalHereAdmin,,,"%WindowsTerminalHereAdminAccel%"
+HKCR,Drive\Shell\WindowsTerminalHereAdmin,Icon,,"%WindowsTerminalHereIcon%"
+HKCR,Drive\Shell\WindowsTerminalHereAdmin\command,,0x00020000,"cmd.exe /d /c set ""WTDIR=%%V."" && powershell.exe -NoProfile -WindowStyle Hidden -Command ""Start-Process wt.exe -Verb RunAs -ArgumentList ('-d \""' + $env:WTDIR.Replace(';','\;') + '\""')"""
 
 [Strings]
+WindowsTerminalHereAdminAccel="Open Terminal as &Admin here"
 WindowsTerminalHereName="Windows Terminal Here PowerToy"
 WindowsTerminalHereAccel="Open Windows &Terminal Here"
 UDHERE="Software\Microsoft\Windows\CurrentVersion\Uninstall\WindowsTerminalHere"

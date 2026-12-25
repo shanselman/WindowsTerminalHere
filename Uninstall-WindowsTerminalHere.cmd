@@ -10,7 +10,7 @@ if errorlevel 1 (
     exit /b
 )
 
-echo This removes "Open Windows Terminal Here" from the right-click menu.
+echo This removes both Windows Terminal entries from the right-click menu.
 echo It changes the registry. USE AT YOUR OWN RISK.
 echo.
 choice /c YN /n /m "Continue? [Y/N] "
@@ -20,6 +20,9 @@ set "FAILED="
 call :DelKey "HKCR\Directory\Shell\WindowsTerminalHere"
 call :DelKey "HKCR\Directory\Background\Shell\WindowsTerminalHere"
 call :DelKey "HKCR\Drive\Shell\WindowsTerminalHere"
+call :DelKey "HKCR\Directory\Shell\WindowsTerminalHereAdmin"
+call :DelKey "HKCR\Directory\Background\Shell\WindowsTerminalHereAdmin"
+call :DelKey "HKCR\Drive\Shell\WindowsTerminalHereAdmin"
 call :DelKey "HKLM\Software\Microsoft\Windows\CurrentVersion\Uninstall\WindowsTerminalHere"
 
 if exist "%SystemRoot%\INF\WindowsTerminalHere.inf" (
